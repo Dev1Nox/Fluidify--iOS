@@ -1,0 +1,60 @@
+name: Build Fluidify iOS (.ipa)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode & ensure iOS platform
+        run: |
+          echo "Available Xcodes:"
+          ls -d /Applications/Xcode*.app
+          xcodebuild -showsdks
+          if ! xcodebuild -showsdks | grep -q "iphoneos"; then
+            echo "iOS SDK not found on active Xcode, downloading iOS platform..."
+            xcodebuild -downloadPlatform iOS
+          fi
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Resolve Swift Packages
+        run: xcodebuild -resolvePackageDependencies -project Fluidify.xcodeproj -scheme Fluidify
+
+      - name: Build Fluidify.app (Release, unsigned)
+        run: |
+          xcodebuild \
+            -project Fluidify.xcodeproj \
+            -scheme Fluidify \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            build
+
+      - name: Package Fluidify-unsigned.ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Fluidify.app Payload/Fluidify.app
+          zip -qry Fluidify-unsigned.ipa Payload
+          rm -rf Payload
+
+      - name: Upload Fluidify-unsigned.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fluidify-unsigned-ipa
+          path: Fluidify-unsigned.ipa
+          retention-days: 30
