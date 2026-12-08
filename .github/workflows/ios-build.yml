@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main, master ]
 
+permissions:
+  contents: write
+
 jobs:
   build-ipa:
     runs-on: macos-15
@@ -52,9 +55,18 @@ jobs:
           zip -qry Fluidify-unsigned.ipa Payload
           rm -rf Payload
 
-      - name: Upload Fluidify-unsigned.ipa artifact
+      - name: Publish IPA as GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Fluidify build ${{ github.run_number }}
+          files: Fluidify-unsigned.ipa
+          prerelease: true
+
+      - name: Upload IPA artifact (optional)
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: Fluidify-unsigned-ipa
           path: Fluidify-unsigned.ipa
-          retention-days: 30
+          retention-days: 1
