@@ -55,6 +55,7 @@ struct FluidifyBottomNavBar: View {
                                 .matchedGeometryEffect(id: "navBubble", in: bubbleNS)
                                 .padding(.horizontal, 4)
                                 .padding(.vertical, 2)
+                                .frame(height: 52)
                         }
 
                         VStack(spacing: 3) {
@@ -82,10 +83,12 @@ struct FluidifyBottomNavBar: View {
         }
         .padding(.horizontal, tm.isLiquidGlass ? 10 : 6)
         .padding(.vertical, 6)
+        .frame(height: 64)
+        .fixedSize(horizontal: false, vertical: true)
         .background {
             Capsule(style: .continuous)
                 .fill(tm.triMode(Color(argbHex: 0xD9101015), FluidColors.surfaceContainerHigh, FluidColors.surfaceContainerHigh.opacity(0.94)))
-                .background(.ultraThinMaterial.opacity(tm.isLiquidGlass ? 0.75 : 0))
+                .background(Capsule(style: .continuous).fill(.ultraThinMaterial).opacity(tm.isLiquidGlass ? 0.75 : 0))
         }
         .clipShape(Capsule(style: .continuous))
         .overlay {
