@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>es</string>
+	<key>CFBundleDisplayName</key>
+	<string>Fluidify</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.dev1nox.fluidify</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fluidify</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>plus_jakarta_sans.ttf</string>
+		<string>plus_jakarta_sans_italic.ttf</string>
+		<string>bricolage_grotesque.ttf</string>
+		<string>hanken_grotesk.ttf</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>voip</string>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Fluidify necesita el micrófono para reconocer canciones (Shazam), búsqueda por voz y llamadas.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Fluidify usa reconocimiento de voz para buscar canciones hablando.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Fluidify usa la cámara para videollamadas con tus amigos y escanear códigos QR.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Fluidify necesita acceso a tus fotos para enviar imágenes en el chat o guardar tarjetas de Wrapped.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Fluidify guarda tus tarjetas de Wrapped e imágenes en tu galería.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Fluidify usa la red local para sincronizar música en el modo Party / Jam con amigos cercanos.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_fluidify-jam._tcp</string>
+		<string>_fluidify-jam._udp</string>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>FLUIDIFY_SUPABASE_URL</key>
+	<string>https://pkgrmnkzwniiasfuhybp.supabase.co</string>
+	<key>FLUIDIFY_SUPABASE_KEY</key>
+	<string>sb_publishable_VYWLsf88a9Zdpi5SrVhUPg_un8BoFEy</string>
+	<key>FLUIDIFY_LIVEKIT_URL</key>
+	<string>wss://fludify-25twudi3.livekit.cloud</string>
+</dict>
+</plist>
